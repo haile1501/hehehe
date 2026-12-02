@@ -8,7 +8,7 @@ export class Choice {
   @Prop({ required: true })
   label: string;
 
-  @Prop({ required: true })
+  @Prop({ default: '' })
   text: string;
 }
 
@@ -20,14 +20,17 @@ export class Question {
   @Prop({ type: Array, default: [] })
   choices: Choice[];
 
-  @Prop({ required: true })
+  @Prop({ default: '' })
   correctAnswer: string;
 
-  @Prop({ required: true })
+  @Prop({ default: 30 })
   time: number;
 
-  @Prop({ type: String })
+  @Prop({ type: String, default: '' })
   image: string;
+
+  @Prop({ type: String, default: '' })
+  explanation?: string;
 }
 
 @Schema({ _id: false })
@@ -55,13 +58,13 @@ export class ContestStructure {
   @Prop({ type: String, default: '' })
   name: string;
 
-  @Prop({ type: Object })
+  @Prop({ type: Object, default: { questions: [] } })
   round1: Round;
 
-  @Prop({ type: Object })
+  @Prop({ type: Object, default: { questions: [] } })
   round2: Round;
 
-  @Prop({ type: Object })
+  @Prop({ type: Object, default: { questions: [] } })
   round3: Round;
 }
 
